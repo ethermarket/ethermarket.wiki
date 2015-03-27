@@ -1,4 +1,6 @@
-# Graphic designer use cases
+# Producer use cases
+
+## Graphic designer
 
 1. As a graphic designer, I want to sell the rights to use one of my graphics.
 
@@ -86,3 +88,32 @@
     v. Each product and producer's "qualification smart contract" gets triggered with the articles of
        incorporation. Once my proposed articles of incorporation have been qualified by each participant,
        a t-shirt gets added to the consumer market.
+
+# Consumer use cases
+
+1. As a consumer, I want to buy a t-shirt.
+
+    i. I search the consumer marketplace for t-shirts, filtering by product tags.
+
+    ii. I select a t-shirt and am shown product information and the average reputation of the producers
+        in the production chain producing the t-shirt.
+
+        a. I can explore the producers in the production chain,
+           seeing each producer's individual reputation.
+
+        b. I can review the articles of incorporation governing the
+           production of the t-shirt to see who exactly will be
+           receiving my shipping information, how proceeds from the
+           sale are to be split up, and how escrow will be handled.
+
+    iii. I fill out and submit a form for my order.
+
+        a. Private data gets sent via Whisper to the order fulfillment
+           party specified in the articles of incorporation.
+
+        b. Public data (order number and payment, at the least) gets
+           recorded in the Ethereum blockchain, along with a hash of
+           the user's private data in order to assist in resolving
+           disputes.
+
+    iv. I receive the order and may choose to rate the production chain as a whole or each producer in the chain individually, with my public order data tied to my rating. I myself can also be rated by the production chain as a whole or by each producer individually, with the ratings tied to the public order data.

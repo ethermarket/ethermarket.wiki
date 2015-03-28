@@ -43,7 +43,7 @@
 ##### Iteration 7
 * list products based on sellers reputation
 
-* departure of a sass type app (i.e central controlled by an admin or set of admins) *
+*departure of a sass type app (i.e central controlled by an admin or set of admins)*
 
 ##### Iteration 8
 * support categories based on user vote

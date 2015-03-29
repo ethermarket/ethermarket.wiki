@@ -116,6 +116,6 @@
 
 # Iteration 3
 
-TBD
+Ability for producers to combine smart contracts to produce transparent, smart-contract-governed production chains.
 
 # Iteration ...

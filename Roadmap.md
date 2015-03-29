@@ -1,7 +1,7 @@
 
 ##### Iteration 1
 * add product
-** title, price, IPFS link
+** title, description, price, IPFS link
 * list products
 * view product
 * buy product

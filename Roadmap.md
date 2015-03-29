@@ -21,6 +21,7 @@
 ** "buy now" and "bids"
 * add "time limit" field to product
 * support bidding
+* support production chains.
 
 ##### Iteration 4
 * add "state" field to product

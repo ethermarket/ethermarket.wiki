@@ -1,119 +1,121 @@
-# Producer use cases
+# Iteration 1
 
-## Graphic designer
+## Producer use cases
 
-1. As a graphic designer, I want to sell the rights to use one of my graphics.
+### Graphic designer
 
-    i. I register my graphic in EtherMarket as my intellectual property.
+1. As a graphic designer, I want to sell the rights to use one of my graphics. I prefer convenience over strict control of who has my graphic.
 
-        a. A link is created on the Ethereum blockchain between my
-           private key and my graphic's location on a decentralized
-           file storage network, e.g. IPFS. (The file storage network
-           must locate resources via their hashes, or else an
-           additional hash field must be included in the graphic's
-           Ethereum record.)
+    i. In my client, I choose to create a new listing.
 
-        b. This should tie into some sort of reporting/reputation
-           mechanism eventually, but the initial version will likely
-           have to rely on communication via sidechannels to resolve
-           intellectual property disputes.
+        a. I am presented with a form with fields for product name,
+           price, description, target (producers or consumers),
+           type (physical or digital), and how much DRM I want.
 
-    ii. I create a listing in the producer market for my graphic.
+        b. I fill in the form, selecting "digital" from the type menu
+            and "none" for DRM.
 
-        a. I set a description.
+        c. Upon selecting "digital," a file upload field is revealed.
 
-        b. I set any combination of a minimum price, a maximum price,
-           and/or a percentage per use. At least one of these must be
-           defined, or else a custom smart contract must be provided
-           that takes the sale price of the item sold and returns the
-           ether sent less the amount owed.
+        d. I click the upload field and select my file.
 
-        c. I specify "terms of use" for my graphic, which include a
-           text element allowing me to set expectations regarding uses
-           for my graphic which I will find acceptable or unacceptable,
-           and a field denoting whether I want to manually approve each
-           product that wants to use my graphic. I have the option of
-           setting a "qualification smart contract" to automatically
-           reject, accept, or hold for manual processing any "articles of
-           incorporation" that wish to use my product.
+        e. My client generates a preview of my graphic if it
+           recognizes the format.
 
-        d. My EtherMarket client creates a thumbnail for me and includes
-           it in the listing.
+        f. I am given the option of uploading a custom preview
+           if my client does not recognize the format.
 
-        e. Should be some sort of categorization/tagging system in place
-           to help others find my graphic.
+        g. I click the submit button.
 
-    iii. I receive payment automatically when a product using my graphic gets sold.
+        h. My listing is saved to the Ethereum blockchain, including
+           the links to my graphic and my graphic's preview on IPFS.
 
-2. As a graphic designer, I want to put one of my graphics on a t-shirt.
+    ii. I test my listing to make sure everything is working properly.
 
-    i. I register my graphic on EtherMarket as my intellectual property.
+        a. My listing is visible to consumers in the consumer marketplace
+           if I chose "consumers" as my target. Otherwise it is visible to
+           producers in the producer marketplace.
 
-    ii. I search for a "t-shirt production" product from a producer specializing in t-shirts and
-        select one with good ratings and "articles of incorporation" consistent with my values.
+        b. My "articles of incorporation" consist of payment to myself, no
+           escrow, and myself as "shipping provider."
 
-    iii. I fill out a form that triggers a "qualification smart contract."
+        c. My graphic is delivered to customers upon receipt of payment.
 
-        a. The smart contract can be as simple as an "inbox" that
-           gets manually checked and responded to, or something
-           that automatically responds based on some set of predefined
-           conditions.
+2. As a graphic designer, I want to sell the rights to use one of my graphics. I care a little bit about controlling who can use it, but still prefer convenience.
 
-        b. EtherMarket clients should pre-check qualification smart
-           contracts as much as possible beforehand to filter out
-           production chains the user obviously does not qualify for.
+    i. (See #1, except for...)
 
-    iv. I qualify with a producer and a new product is created along with a new production chain.
+        b. I fill in the form, selecting "digital" from the type menu
+            and "partial" for DRM.
 
-        a. The articles of incorporation for this production chain
-           are composed of the original producer's articles plus the
-           smart contract associated with the listing for my graphic.
+    ii. (See #1, except for...)
 
-    v. Since the product in this case is a "consumer product," it is automatically added to the consumer
-       market.
+        c. My graphic is delivered to customers upon receipt of payment
+            and their public key. A customer-provided public key is recorded
+            in the blockchain to allow flexible proof of ownership.
 
-3. As a graphic designer, I want to create a production chain from scratch to put a graphic on a t-shirt.
+3. As a graphic designer, I want to sell the rights to use one of my graphics. I prefer stricter control of who has my graphic over convenience.
 
-    i. I register my graphic on EtherMarket as my intellectual property.
+    i. (See #1, except for...)
 
-    ii. I search the producers market for products and producers that can be combined to produce
-        t-shirts.
+        b. I fill in the form, selecting "digital" from the type menu
+            and "full" for DRM.
 
-    iii. I combine the smart contracts in listings for products I will be using into the "articles of
-         incorporation" for my production chain.
+        and
 
-    iv. I add special terms and descriptions of duties for producers I want to include who do not have
-        products I can use listed on the open market.
+        h. My listing is saved to the Ethereum blockchain, including
+           the links to my graphic and my graphic's preview on IPFS.
+           My graphic is encrypted with my private key before it is
+           stored on IPFS, and a hash of the unencrypted graphic is
+           included in the Ethereum record.
 
-    v. Each product and producer's "qualification smart contract" gets triggered with the articles of
-       incorporation. Once my proposed articles of incorporation have been qualified by each participant,
-       a t-shirt gets added to the consumer market.
+    ii. (See #1, except for...)
 
-# Consumer use cases
+        c. Customers submit their public keys along with payment.
+           The next time my client is online, it decrypts my graphic
+           on IPFS and re-encrypts it with each customer's public key,
+           uploading each encrypted copy to IPFS and recording the
+           links on the Ethereum blockchain. Customers receive their
+           purchases the next time their clients are online.
 
-1. As a consumer, I want to buy a t-shirt.
+## Consumer use cases
 
-    i. I search the consumer marketplace for t-shirts, filtering by product tags.
+### Digital purchase
 
-    ii. I select a t-shirt and am shown product information and the average reputation of the producers
-        in the production chain producing the t-shirt.
+1. As a consumer, I want to buy a DRM-free digital album.
 
-        a. I can explore the producers in the production chain,
-           seeing each producer's individual reputation.
+    i. I browse the marketplace listings until I come across a digital album.
 
-        b. I can review the articles of incorporation governing the
-           production of the t-shirt to see who exactly will be
-           receiving my shipping information, how proceeds from the
-           sale are to be split up, and how escrow will be handled.
+    ii. I click the album and am taken to a page where I can view the album's title, description, payment smart contract, and download a preview.
 
-    iii. I fill out and submit a form for my order.
+    iii. I submit payment to the payment smart contract's address.
 
-        a. Private data gets sent via Whisper to the order fulfillment
-           party specified in the articles of incorporation.
+    iv. My client retrieves the IPFS link from the listing and downloads the album.
 
-        b. Public data (order number and payment, at the least) gets
-           recorded in the Ethereum blockchain, along with a hash of
-           the user's private data in order to assist in resolving
-           disputes.
+2. As a consumer, I want to buy a partial-DRM digital album.
 
-    iv. I receive the order and may choose to rate the production chain as a whole or each producer in the chain individually, with my public order data tied to my rating. I myself can also be rated by the production chain as a whole or by each producer individually, with the ratings tied to the public order data.
+    (Same as #1, except for...)
+
+    iii. I fill in a form requesting a public key from me, defaulting to a
+        public key generated by my client on its first run, then submit
+        payment.
+
+2. As a consumer, I want to buy a full-DRM digital album.
+
+    (Same as #2, except for...)
+
+    iv. My client watches the Ethereum blockchain for a record from the
+         producer's client with an IPFS link for me. It will continue checking
+         between system restarts until it sees such a record. When it does,
+         it will download the encrypted album and then decrypt it using the
+         key I provided in step iii.
+
+# Iteration 2
+
+"Push" delivery of signed IPFS links via Whisper messages, allowing more flexible DRM protection for producers who can keep a client online at all times. (Speculative)
+
+# Iteration 3
+
+TBD
+
+# Iteration ...

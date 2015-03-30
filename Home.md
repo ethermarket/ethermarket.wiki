@@ -7,3 +7,8 @@ EtherMarket reduces the time between having an idea and seeing that idea put int
 # How far along is this?
 
 We've had a Skype chat and done some independent brainstorming.
+
+# Related Projects
+
+* [Tradle](https://github.com/tradle/about/wiki/)
+* [Provenance](http://provenance.org)
